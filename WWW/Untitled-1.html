@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grocery List</title>
+    <style>
+        body {
+            background-color: aquamarine;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        h1 {
+            color: red;
+        }
+        h2 {
+            color: aquamarine;
+        }
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        li {
+            font-size: 1.2rem;
+            padding: 8px;
+        }
+        .chunhao{
+            color: aquamarine;
+        }
+        button{
+            background-color: darkblue;
+            color: white;
+            border: none;
+            padding: auto;
+            cursor: pointer;
+            border-radius: 50px;
+        }
+        button:hover{
+            background-color: navy;
+        }
+        button:active{
+            background-color: black;
+        }
+    </style>
+</head>
+<body>
+    <h1>To-Do List</h1>
+    <h2>Nigger</h2>
+    <p>Don't forget to buy</p>
+    <ul>
+        <li class="chunhao">I'm so sorry it was a mistype</li>
+        <li><input type="checkbox" id="item1"><label for="item1">🤑Gamble</label></li>
+            <li><input type="checkbox" id="item2"><label for="item2">💉Drugs</label></li>
+            <li><input type="checkbox" id="item3"><label for="item3">🚬Smoke</label></li>
+            <li><input type="checkbox" id="item4"><label for="item4">🎰Gamble</label></li>
+            <li><input type="checkbox" id="item5"><label for="item5">🍺Drink</label></li>
+            <li><input type="checkbox" id="item6"><label for="item6">👨‍👩‍👧‍👦Domestic Abuse</label></li>
+    </ul>
+    <p>Click on the checkbox to mark an item as bought</p>
+
+    <button> </button>
+    <script>
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function(){
+                const label = document.querySelector(`label[for="${this.id}"]`);
+                if(this.checked){
+                    label.style.textDecoration ='line-through';
+                    label.style.opacity = '0.6'
+                } else {
+                    label.style.textDecoration ='none';
+                    label.style.opacity ='1';
+                }
+            })
+        })
+
+        document.querySelector('button').addEventListener('click', function(){
+            document.querySelectorAll('input[type="checkbox"]').forEach(checkbox =>{
+                checkbox.checked = false;
+                const label = document.querySelector(`label[for="${checkbox.id}"]`);
+                label.style.textDecoration = 'none';
+                label.style.opacity = '1'; 
+            });
+        });
+        
+    </script>
+</body>
+</html>
